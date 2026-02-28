@@ -1,0 +1,22 @@
+#!/bin/bash
+
+mail_file="/var/mail/$USER"
+
+if [ ! -f "$mail_file" ]; then
+    echo "Mail file not found for $USER"
+    exit 1
+fi
+x
+old_size=$(stat -c%s "$mail_file")
+
+while true
+do
+    sleep 10
+
+    new_size=$(stat -c%s "$mail_file")
+
+    if [ "$new_size" -gt "$old_size" ]; then
+        echo " You have new mail"
+        old_size=$new_size
+    fi
+done

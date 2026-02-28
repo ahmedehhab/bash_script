@@ -1,0 +1,23 @@
+#!/bin/bash
+shopt -s extglob   
+
+echo -n "Enter a string: "
+read str
+
+case "$str" in
+    "")
+        echo "Nothing entered"
+        ;;
+    +([A-Z]))
+        echo "Upper Cases"
+        ;;
+    +([a-z]))
+        echo "Lower Cases"
+        ;;
+    +([0-9]))
+        echo "Numbers"
+        ;;
+    *)
+        echo "Mix"
+        ;;
+esac

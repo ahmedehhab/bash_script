@@ -1,0 +1,14 @@
+#!/bin/bash
+
+template="mtemplate"
+
+if [ ! -f "$template" ]; then
+    echo "Mail template file  not found"
+    exit 1
+fi
+
+for user in $(cut -d: -f1 /etc/passwd)
+do
+    mail -s "System Notification" "$user" < "$template"
+   echo "email send successfully"
+done

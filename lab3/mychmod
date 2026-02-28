@@ -1,0 +1,9 @@
+#!/bin/bash
+
+for item in "$HOME"/*
+do
+    if [ -e "$item" ]; then
+        chmod +x "$item"
+        echo "execute permission: $item"
+    fi
+done
